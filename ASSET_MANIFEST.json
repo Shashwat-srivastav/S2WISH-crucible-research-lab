@@ -1,0 +1,87 @@
+[
+  {
+    "path": "assets/brand/favicon.png",
+    "bytes": 8282,
+    "sha256": "19a4aa060297fb375e93bc692b2a898890d6ca092c92287ec77434f8567fa4b2"
+  },
+  {
+    "path": "assets/brand/s2wish-logo-footer.png",
+    "bytes": 17862,
+    "sha256": "cc707b23ead8dd54593be4bb63f85802dffcea7f145da287b7a122361f14606f"
+  },
+  {
+    "path": "assets/brand/s2wish-logo-header.png",
+    "bytes": 17959,
+    "sha256": "4ffd8fae66f6a59fb3a41076e18b130a6bd2e11d58e25ec04360b07668968eb3"
+  },
+  {
+    "path": "assets/hero/handdrawn-sketch-overlay.webp",
+    "bytes": 861396,
+    "sha256": "a242172c303f6835b1bcc8dd991f15a2571b217d3783da49cca88887c49c5ea7"
+  },
+  {
+    "path": "assets/hero/manga-research-hero.webp",
+    "bytes": 508424,
+    "sha256": "5de5a0eba964016f54fc16a141f001166a8abbb541b45bb5dbefa02cd8489688"
+  },
+  {
+    "path": "assets/vault/01-paiec.webp",
+    "bytes": 180696,
+    "sha256": "cde2ff8bef57db7e02e184406dcc5debe234a23a32cf636c1ca7727a50b3531b"
+  },
+  {
+    "path": "assets/vault/02-abides-native.webp",
+    "bytes": 195104,
+    "sha256": "3e782abbe4011b91288f872a1c27613b04e984016ed99bd2b5b59060d75d11e2"
+  },
+  {
+    "path": "assets/vault/03-avenir-hku.webp",
+    "bytes": 169410,
+    "sha256": "65c5d764938d3db896d608470532614cdc4cd2950583bae101e9862057ee3d3e"
+  },
+  {
+    "path": "assets/vault/04-itu-water-quality.webp",
+    "bytes": 192854,
+    "sha256": "c454bf836ecfe6a8f6f730c00ed85270101df8257323ab3ee5095449458b2736"
+  },
+  {
+    "path": "assets/vault/05-icip-sar-rfi.webp",
+    "bytes": 209112,
+    "sha256": "f38dc09599c26b96c1403d37a142084e74201dd3e9491bdab27b2c95164af850"
+  },
+  {
+    "path": "assets/vault/06-worldquant-alpha.webp",
+    "bytes": 157026,
+    "sha256": "6c278e03e35a5a5b082a34a2312290004bb005f7098599435b205e5f8b255073"
+  },
+  {
+    "path": "assets/vault/07-veckit-geometry.webp",
+    "bytes": 142152,
+    "sha256": "b75201605168c0503200459fef3956c0d9bbe23a99600acbe65ad84506abae11"
+  },
+  {
+    "path": "assets/vault/08-cyberforge.webp",
+    "bytes": 174216,
+    "sha256": "6041c7ff980d88fe3e5024adf3d6c84ab83474821f1b6f99ef89e161622e5658"
+  },
+  {
+    "path": "assets/vault/09-realpde-piv.webp",
+    "bytes": 203694,
+    "sha256": "648e83d5cf7f56505da50dcb1d00542e977bb1606d067778348668cc0370aac0"
+  },
+  {
+    "path": "assets/vault/10-falling-walls.webp",
+    "bytes": 153770,
+    "sha256": "23060a72fd9c00f10c064a9cc5e894fa6b308eba9ba2f1561baa4c45634ae768"
+  },
+  {
+    "path": "assets/vault/11-neuroimaging.webp",
+    "bytes": 184164,
+    "sha256": "d130bf9a178b060a2b411256b657b6082355e00da964672dbc4294ee51c6c9e9"
+  },
+  {
+    "path": "assets/vault/12-land-it-agents.webp",
+    "bytes": 162336,
+    "sha256": "e69fdf4aaede896748b42e8cc6c896192f892d422aef3aeffbb42c2f93d09201"
+  }
+]
