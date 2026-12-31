@@ -1634,6 +1634,18 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 }
 </style>
 
+<style id="s2wish-publications-layout">
+/* Publications: two-column record grid on wide screens; each record's links sit in one row. */
+#publications .lab-record-list{display:grid;grid-template-columns:minmax(0,1fr);column-gap:40px}
+#publications .lab-record-list li{flex-direction:row;flex-wrap:wrap;align-items:baseline;column-gap:16px;row-gap:6px;padding:16px 0;border-top:1px solid var(--lab-rule)}
+#publications .lab-record-list li:first-child{border-top:0;padding-top:4px}
+#publications .lab-record-list li b{flex:0 0 100%;font-size:13px}
+#publications .lab-record-list li span{flex:0 0 100%;font-size:12px;margin-bottom:2px}
+@media (min-width:900px){
+ #publications .lab-record-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #publications .lab-record-list li:nth-child(2){border-top:0;padding-top:4px}
+}
+</style>
 </head>
 <body>
 <!-- MANGA EDITORIAL NAVIGATION -->
