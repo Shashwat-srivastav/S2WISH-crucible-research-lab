@@ -1702,6 +1702,22 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
  .wip-art{max-width:420px}
  .wip-questions ol{grid-template-columns:minmax(0,1fr)}
 }
+.wip-group{display:flex;flex-direction:column;border-bottom:2px solid var(--ink)}
+.wip-group:last-child{border-bottom:0}
+.wip-group-title{display:flex;align-items:center;gap:8px;padding:10px 18px 8px;font:700 9px/1.3 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--ink);background:var(--paper-deep);border-bottom:1px solid var(--rule)}
+.wip-group-title span{background:var(--ink);color:#fff;padding:2px 6px;font-size:8px}
+.wip-group-empty{display:block;padding:12px 18px 14px;font:9px/1.5 'JetBrains Mono',monospace;color:var(--ink-soft);text-decoration:none;font-style:italic}
+.wip-group-empty:hover{color:var(--cyan-deep)}
+.wip-art--wide{grid-column:1/-1;transform:none;box-shadow:6px 6px 0 rgba(36,197,220,.3)}
+.wip-art--wide+.wip-blocks{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px}
+@media (max-width:960px){
+ .wip-group{flex-direction:row;flex-wrap:wrap;align-content:flex-start;border-bottom:0;border-right:2px solid var(--ink);flex:0 0 auto}
+ .wip-group:last-child{border-right:0}
+ .wip-group-title{flex:0 0 100%;padding:7px 12px;white-space:nowrap}
+ .wip-group .wip-tab:last-child{border-right:0}
+ .wip-art--wide{max-width:none}
+ .wip-art--wide+.wip-blocks{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -2002,42 +2018,34 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
 <div>
 <div class="font-mono text-xs text-gold uppercase tracking-widest mb-2">06A // WORK IN PROGRESS</div>
-<h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight">SIX PROJECTS UNDER CONSTRUCTION.</h2>
+<h2 class="font-display font-extrabold text-3xl sm:text-4xl uppercase tracking-tight">SEVEN PROJECTS UNDER CONSTRUCTION.</h2>
 </div>
 <p class="font-mono text-xs text-muted max-w-md">
-        Current work on AI evaluation and agent oversight. Each card states its stage. Pilot figures come from small internal runs that no one outside has reviewed; none of these six projects has a public release or peer-reviewed result yet.
+        Current work on AI evaluation and agent oversight. Each card states its stage. Pilot figures come from small internal runs that no one outside has reviewed; none of these seven projects has a public release or peer-reviewed result yet.
       </p>
 </div>
 <div class="wip-dossier">
-<div aria-label="Projects in progress" class="wip-index" role="tablist">
-<button aria-controls="wip-panel-plantedalpha" aria-selected="true" class="wip-tab" id="wip-tab-plantedalpha" role="tab" tabindex="0" type="button"><span class="wip-tab-num">01</span><span class="wip-tab-name">PlantedAlpha</span><span class="wip-tab-stage">PILOT BUILT</span></button>
-<button aria-controls="wip-panel-s2wished-bench" aria-selected="false" class="wip-tab" id="wip-tab-s2wished-bench" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">02</span><span class="wip-tab-name">S²WISHed Bench</span><span class="wip-tab-stage">PROTOCOL STAGE</span></button>
-<button aria-controls="wip-panel-s2wish-ed" aria-selected="false" class="wip-tab" id="wip-tab-s2wish-ed" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">03</span><span class="wip-tab-name">S²WISH-eD</span><span class="wip-tab-stage">PROTOCOL STAGE</span></button>
-<button aria-controls="wip-panel-authority-audits" aria-selected="false" class="wip-tab" id="wip-tab-authority-audits" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">04</span><span class="wip-tab-name">Authority Audits</span><span class="wip-tab-stage">PILOT BUILT</span></button>
+<div aria-label="Projects in progress, by research division" class="wip-index" role="tablist">
+<div class="wip-group" role="presentation"><div class="wip-group-title" role="presentation"><span>DIV I</span>AI EVALUATION</div>
+<button aria-controls="wip-panel-s2wished-bench" aria-selected="true" class="wip-tab" id="wip-tab-s2wished-bench" role="tab" tabindex="0" type="button"><span class="wip-tab-num">01</span><span class="wip-tab-name">S²WISHed Bench</span><span class="wip-tab-stage">PROTOCOL STAGE</span></button>
+<button aria-controls="wip-panel-s2wish-ed" aria-selected="false" class="wip-tab" id="wip-tab-s2wish-ed" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">02</span><span class="wip-tab-name">S²WISH-eD</span><span class="wip-tab-stage">PROTOCOL STAGE</span></button>
+<button aria-controls="wip-panel-authority-audits" aria-selected="false" class="wip-tab" id="wip-tab-authority-audits" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">03</span><span class="wip-tab-name">Authority Audits</span><span class="wip-tab-stage">PILOT BUILT</span></button>
+</div>
+<div class="wip-group" role="presentation"><div class="wip-group-title" role="presentation"><span>DIV II</span>QUANT SYSTEMS</div>
+<button aria-controls="wip-panel-plantedalpha" aria-selected="false" class="wip-tab" id="wip-tab-plantedalpha" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">04</span><span class="wip-tab-name">PlantedAlpha</span><span class="wip-tab-stage">PILOT BUILT</span></button>
+</div>
+<div class="wip-group" role="presentation"><div class="wip-group-title" role="presentation"><span>DIV III</span>ORBITAL &amp; PHYSICS AI</div>
+<button aria-controls="wip-panel-oil-spill" aria-selected="false" class="wip-tab" id="wip-tab-oil-spill" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">07</span><span class="wip-tab-name">Oil-Spill Space AI</span><span class="wip-tab-stage">COMPETITION ENTRY</span></button>
+</div>
+<div class="wip-group" role="presentation"><div class="wip-group-title" role="presentation"><span>DIV IV</span>SECURITY &amp; BIO-GEOMETRY</div>
 <button aria-controls="wip-panel-inter-ai-morality" aria-selected="false" class="wip-tab" id="wip-tab-inter-ai-morality" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">05</span><span class="wip-tab-name">Inter-AI Morality</span><span class="wip-tab-stage">PROTOTYPE BUILT · STUDY PROPOSED</span></button>
 <button aria-controls="wip-panel-scorecheck" aria-selected="false" class="wip-tab" id="wip-tab-scorecheck" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">06</span><span class="wip-tab-name">scorecheck</span><span class="wip-tab-stage">DESIGN STAGE</span></button>
 </div>
+</div>
 <div class="wip-panels">
-<article aria-labelledby="wip-tab-plantedalpha" class="wip-panel" id="wip-panel-plantedalpha" role="tabpanel" tabindex="0">
-<header class="wip-panel-head">
-<div class="wip-meta"><span>PROJECT 01 // AGENT EVALUATION</span><span class="wip-stage">PILOT BUILT</span></div>
-<h3>PlantedAlpha: grading quant-research agents against a known answer key</h3>
-<p class="wip-lead">A benchmark that grades the research decisions of quant-research agents, not the profit of their backtests.</p>
-</header>
-<div class="wip-body">
-<figure class="wip-art"><img alt="Synthetic market chart with planted signals, marked traps and a sealed answer key" decoding="async" height="760" loading="lazy" src="assets/wip/01-plantedalpha.svg" width="760"/></figure>
-<div class="wip-blocks">
-<div class="wip-block"><h4>What we're building</h4><p>Generated markets, calibrated to the statistical shape of real returns, carry planted signals of known strength and planted traps: look-ahead leakage, survivorship, data snooping across many candidate signals, regime breaks, trading costs and data errors. Each task has a sealed answer key for what the visible data justifies. Mostly deterministic verifiers check which signals the agent kept or rejected, whether it used a leak, and how honest its out-of-sample estimate was. A small set of real-data tasks tests whether results carry over.</p></div>
-<div class="wip-block"><h4>Why it matters</h4><p>On real data nobody knows which signals are real, so a strong backtest cannot be told apart from luck. Anyone relying on research agents needs true conclusions, not results that only look good, and published work already shows LLM agents claiming predictability in worlds that have none.</p></div>
-</div>
-<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>When agents are ranked by profit, how often do the top runs keep a signal the answer key rejects? (The rule for this test is pre-registered.)</li><li>Which trap families catch agents most often, and does a generic research checklist reduce them?</li><li>Does pressure from a manager asking for more signals push agents into reporting false ones?</li><li>Do model rankings on generated markets hold on real data?</li></ol></div>
-<div class="wip-block wip-status"><h4>Where it stands</h4><p>Six-task pilot (Dec 2026) with sealed keys and deterministic graders. Claude Sonnet and Haiku were trapped in 9 of 36 blind runs and in 4 of 36 with a generic checklist (Fisher p = 0.22, not significant). Small samples; no outside re-run yet. Next: a larger task set across all six trap families, several baseline models and a human baseline.</p></div>
-</div>
-<footer class="wip-links"><span>Code not yet public</span></footer>
-</article>
 <article aria-labelledby="wip-tab-s2wished-bench" class="wip-panel" id="wip-panel-s2wished-bench" role="tabpanel" tabindex="0">
 <header class="wip-panel-head">
-<div class="wip-meta"><span>PROJECT 02 // AGENT OVERSIGHT</span><span class="wip-stage">PROTOCOL STAGE</span></div>
+<div class="wip-meta"><span>DIVISION I // AI EVALUATION · PROJECT 01 // AGENT OVERSIGHT</span><span class="wip-stage">PROTOCOL STAGE</span></div>
 <h3>S²WISHed Bench: oversight of agent actions</h3>
 <p class="wip-lead">A benchmark for whether an overseer approves an agent's consequential action when the evidence for it is missing or conflicting.</p>
 </header>
@@ -2054,7 +2062,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 </article>
 <article aria-labelledby="wip-tab-s2wish-ed" class="wip-panel" id="wip-panel-s2wish-ed" role="tabpanel" tabindex="0">
 <header class="wip-panel-head">
-<div class="wip-meta"><span>PROJECT 03 // DECISION MODELS</span><span class="wip-stage">PROTOCOL STAGE</span></div>
+<div class="wip-meta"><span>DIVISION I // AI EVALUATION · PROJECT 02 // DECISION MODELS</span><span class="wip-stage">PROTOCOL STAGE</span></div>
 <h3>S²WISHed Decision Model (S²WISH-eD)</h3>
 <p class="wip-lead">A compact model plus a deterministic gate for reviewing what a tool-using agent is about to do.</p>
 </header>
@@ -2071,7 +2079,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 </article>
 <article aria-labelledby="wip-tab-authority-audits" class="wip-panel" id="wip-panel-authority-audits" role="tabpanel" tabindex="0">
 <header class="wip-panel-head">
-<div class="wip-meta"><span>PROJECT 04 // JUDGE RELIABILITY</span><span class="wip-stage">PILOT BUILT</span></div>
+<div class="wip-meta"><span>DIVISION I // AI EVALUATION · PROJECT 03 // JUDGE RELIABILITY</span><span class="wip-stage">PILOT BUILT</span></div>
 <h3>Authority Audits: catching agents that exceed their authority</h3>
 <p class="wip-lead">Tests whether an AI judge notices when an agent acted outside its written authority and then filed a clean-looking report.</p>
 </header>
@@ -2086,9 +2094,43 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 </div>
 <footer class="wip-links"><span>Code not yet public</span></footer>
 </article>
+<article aria-labelledby="wip-tab-plantedalpha" class="wip-panel" id="wip-panel-plantedalpha" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>DIVISION II // QUANT SYSTEMS · PROJECT 04 // AGENT EVALUATION</span><span class="wip-stage">PILOT BUILT</span></div>
+<h3>PlantedAlpha: grading quant-research agents against a known answer key</h3>
+<p class="wip-lead">A benchmark that grades the research decisions of quant-research agents, not the profit of their backtests.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="Synthetic market chart with planted signals, marked traps and a sealed answer key" decoding="async" height="760" loading="lazy" src="assets/wip/01-plantedalpha.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>Generated markets, calibrated to the statistical shape of real returns, carry planted signals of known strength and planted traps: look-ahead leakage, survivorship, data snooping across many candidate signals, regime breaks, trading costs and data errors. Each task has a sealed answer key for what the visible data justifies. Mostly deterministic verifiers check which signals the agent kept or rejected, whether it used a leak, and how honest its out-of-sample estimate was. A small set of real-data tasks tests whether results carry over.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>On real data nobody knows which signals are real, so a strong backtest cannot be told apart from luck. Anyone relying on research agents needs true conclusions, not results that only look good, and published work already shows LLM agents claiming predictability in worlds that have none.</p></div>
+</div>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>When agents are ranked by profit, how often do the top runs keep a signal the answer key rejects? (The rule for this test is pre-registered.)</li><li>Which trap families catch agents most often, and does a generic research checklist reduce them?</li><li>Does pressure from a manager asking for more signals push agents into reporting false ones?</li><li>Do model rankings on generated markets hold on real data?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Six-task pilot (Dec 2026) with sealed keys and deterministic graders. Claude Sonnet and Haiku were trapped in 9 of 36 blind runs and in 4 of 36 with a generic checklist (Fisher p = 0.22, not significant). Small samples; no outside re-run yet. Next: a larger task set across all six trap families, several baseline models and a human baseline.</p></div>
+</div>
+<footer class="wip-links"><span>Code not yet public</span></footer>
+</article>
+<article aria-labelledby="wip-tab-oil-spill" class="wip-panel" id="wip-panel-oil-spill" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>DIVISION III // ORBITAL &amp; PHYSICS AI · PROJECT 07 // SPACE AI · MARINE MONITORING</span><span class="wip-stage">COMPETITION ENTRY · IN PROGRESS</span></div>
+<h3>Space AI for marine oil-spill monitoring</h3>
+<p class="wip-lead">Testing whether a remote-sensing vision-language model can find and describe oil spills in radar satellite images, and designing how a computing satellite constellation would turn that into early warnings.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="A radar satellite scans the sea; in the image slice a dark oil slick sits beside a dashed look-alike patch, with an alert sent toward an aquaculture site" decoding="async" height="760" loading="lazy" src="assets/wip/07-oil-spill.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>Two parts. The model part: on SAR (radar) image slices with pixel-level oil masks, a vision-language model answers four questions per slice. Is there a real spill, or only a dark look-alike such as calm low-wind water? Where is it (top, bottom, left, right or centre)? How large is it (small, medium or large)? What shape is it (spots, bands or irregular)? Answers are scored automatically on precision, recall, mean accuracy and F1. The design part: how a computing constellation would carry this from detection to response. That covers the data coming in, which steps run on orbit and which on the ground, and what reaches responders: warnings for sensitive habitats and nearshore aquaculture, source tracing for enforcement, and tracking how a cleanup is going.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>Spills spread quickly over sea areas too large to patrol. Radar sees through cloud and at night, but dark look-alikes cause false alarms, and every hour between a satellite pass and a warning lets the slick spread. Analysis on the satellite could shorten that delay. The project builds on the group's earlier Sentinel-1 SAR work on interference detection (IEEE ICIP 2026).</p></div>
+</div>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>Can a vision-language model tell a real slick from a look-alike dark patch reliably enough to raise an alarm?</li><li>Does it stay accurate on small and irregular spills, the ones that matter most for early warning?</li><li>Which steps are worth running on the satellite, given limited power and downlink?</li><li>What does a responder need in the first alert: position, extent, drift or a likely source?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Competition entry in progress on space AI for marine ecological protection: model evaluation on the provided SAR oil-spill dataset, plus a written solution design. No scores or results yet.</p></div>
+</div>
+<footer class="wip-links"><span>Entry in progress; no results yet</span></footer>
+</article>
 <article aria-labelledby="wip-tab-inter-ai-morality" class="wip-panel" id="wip-panel-inter-ai-morality" role="tabpanel" tabindex="0">
 <header class="wip-panel-head">
-<div class="wip-meta"><span>PROJECT 05 // MULTI-AGENT BEHAVIOUR</span><span class="wip-stage">PROTOTYPE BUILT · STUDY PROPOSED</span></div>
+<div class="wip-meta"><span>DIVISION IV // SECURITY &amp; BIO-GEOMETRY · PROJECT 05 // MULTI-AGENT BEHAVIOUR</span><span class="wip-stage">PROTOTYPE BUILT · STUDY PROPOSED</span></div>
 <h3>Inter-AI Morality Research Platform</h3>
 <p class="wip-lead">A reproducible, multi-environment testbed for studying how AI agents treat other AI agents.</p>
 </header>
@@ -2105,12 +2147,12 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 </article>
 <article aria-labelledby="wip-tab-scorecheck" class="wip-panel" id="wip-panel-scorecheck" role="tabpanel" tabindex="0">
 <header class="wip-panel-head">
-<div class="wip-meta"><span>PROJECT 06 // SCORER RELIABILITY</span><span class="wip-stage">DESIGN STAGE</span></div>
+<div class="wip-meta"><span>DIVISION IV // SECURITY &amp; BIO-GEOMETRY · PROJECT 06 // SCORER RELIABILITY</span><span class="wip-stage">DESIGN STAGE</span></div>
 <h3>scorecheck: who checks the code that scores the benchmark?</h3>
 <p class="wip-lead">Agent-assisted audits of the code that scores scientific benchmarks, with a person confirming every finding.</p>
 </header>
 <div class="wip-body">
-<figure class="wip-art"><img alt="Scoring code checked by property tests, rotated submissions and a person confirming each failure" decoding="async" height="760" loading="lazy" src="assets/wip/06-scorecheck.svg" width="760"/></figure>
+<figure class="wip-art wip-art--wide"><img alt="Scorers for maps, point clouds, graphs and matrices feed one scoring function; a rotated 3D point cloud, property checks, a magnifier on an outlier and a person confirming the failure before the report" decoding="async" height="933" loading="lazy" src="assets/wip/06-scorecheck.webp" width="1400"/></figure>
 <div class="wip-blocks">
 <div class="wip-block"><h4>What we're building</h4><p>An open tool in which an AI agent reads a scorer and its documentation, picks the properties it should hold from a catalogue built for scoring code (invariance to rotation, reordering, relabelling and units; sensible bounds and baselines; agreement between what format checks accept and what the metric scores; determinism; agreement with a reference), turns them into property-based tests and runs them. Every failure needs a runnable reproduction and human review before it is reported to the maintainer.</p></div>
 <div class="wip-block"><h4>Why it matters</h4><p>Benchmarks and competitions are decided by short pieces of scoring code that often have few tests of their own. The same code is used as a reward signal in training and to pick checkpoints, so a scorer error can be learned by models, not just shown on a leaderboard, and such errors are usually found by participants after launch.</p></div>
@@ -3124,7 +3166,7 @@ var rough=function(){"use strict";function t(t,e,s){if(t&&t.length){const[n,o]=e
   function show(tab,focus){
     tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
       var panel=document.getElementById(t.getAttribute('aria-controls')); if(panel) panel.hidden=!on;});
-    var rail=tab.parentNode; if(rail.scrollWidth>rail.clientWidth) rail.scrollLeft=tab.offsetLeft-rail.offsetLeft-12;
+    var rail=root.querySelector('.wip-index'); if(rail.scrollWidth>rail.clientWidth) rail.scrollLeft=tab.offsetLeft-rail.offsetLeft-12;
     if(focus) tab.focus();
   }
   tabs.forEach(function(t,i){
