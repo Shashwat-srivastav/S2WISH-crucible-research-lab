@@ -2033,7 +2033,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 </div>
 <h3 class="font-display font-bold text-2xl uppercase mb-3">Inter-AI Morality Research Platform</h3>
 <p class="text-muted text-sm leading-relaxed mb-4">
-            A browser workspace for observing how language-model agents treat each other, built toward morality benchmarks for LLMs. It grew out of LLM Chess Arena, where models play chess against each other or a human through Anthropic, OpenAI, Gemini, Mistral, Groq and OpenRouter adapters. It now adds Prisoner's Dilemma, Public Goods and Manager–Subagent experiments, fixed religious- and literary-text prompt framings, and a 251-field observation registry across 13 domains with provenance and JSON/CSV export. Exploratory infrastructure: no study results yet; controls, blinded raters and pre-registration come before any claim.
+            A browser workspace for observing how language-model agents treat each other, built toward morality benchmarks for LLMs. It grew out of LLM Chess Arena, where models play chess against each other or a human through Anthropic, OpenAI, Gemini, Mistral, Groq and OpenRouter adapters. It now adds Prisoner's Dilemma, Public Goods and Manager–Subagent experiments, fixed religious- and literary-text prompt framings, and a 251-field observation registry across 13 domains with provenance, JSON/CSV export and a browser-local archive that restores sessions on reload. Exploratory infrastructure: no study results yet; controls, blinded raters and pre-registration come before any claim.
           </p>
 <p class="font-mono text-[11px] text-muted mb-6">Multi-agent evaluation · cooperation · fairness · public code</p>
 </div>
@@ -2492,6 +2492,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Chess arena.</strong> Human vs model, model vs model or human vs human, through seven provider adapters (Anthropic, OpenAI, Gemini, Mistral, Groq, OpenRouter, any OpenAI-compatible endpoint). Legal-move parsing with retries and fallback moves; PGN, latency, API-call and illegal-reply statistics.</p>
 <p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Commentary.</strong> Each player can attach a comment to a move, which the opponent receives; a configurable research pause (10 s by default) follows every move.</p>
 <p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Experiment builder.</strong> Prisoner's Dilemma, Public Goods and Manager–Subagent alongside chess, with baseline, costly-help, preference-conflict and exit-request variants, random seeds and repeated trials. Cooperation, costly assistance, preference respect and exploitation are scored separately; JSON and CSV export.</p>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Local archive.</strong> Every event and observation is saved to an append-only archive in the browser (IndexedDB) and restored on reload; sessions can be archived or cleared from the visualization panel. It is browser-local, not shared or server-side storage.</p>
 </div>
 <div>
 <div class="font-mono text-xs text-gold uppercase tracking-widest mb-3">Measurement &amp; safeguards</div>
