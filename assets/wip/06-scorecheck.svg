@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" width="760" height="760"><defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#111318" opacity=".28"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#111318" stroke-width="1.4" opacity=".55"/></pattern>
+<pattern id="hatchC" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1fb6d9" stroke-width="2"/></pattern>
+<pattern id="hatchO" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#f28b26" stroke-width="2"/></pattern>
+</defs>
+<rect width="760" height="760" fill="#fbfaf6"/>
+<rect x="40" y="40" width="260" height="160" fill="url(#dots)"/><rect x="470" y="560" width="250" height="160" fill="url(#dots)"/>
+<path d="M-20 700 L180 500 M-20 740 L220 500" stroke="#1fb6d9" stroke-width="4" opacity=".55"/>
+<path d="M600 -20 L780 160" stroke="#f28b26" stroke-width="4" opacity=".55"/>
+<g fill="none" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="70" y="110" width="330" height="250" fill="#111318"/>
+<path d="M95 160 H230 M115 195 H330 M115 230 H290 M115 265 H350 M95 300 H200" stroke="#fbfaf6" stroke-width="3" opacity=".8"/>
+<path d="M115 195 H330" stroke="#1fb6d9" stroke-width="5"/>
+<rect x="440" y="110" width="260" height="250" fill="#fff"/>
+<path d="M465 165 l12 12 l24 -26" stroke="#1fb6d9" stroke-width="5"/><path d="M465 235 l12 12 l24 -26" stroke="#1fb6d9" stroke-width="5"/><path d="M468 290 l26 26 M494 290 l-26 26" stroke="#f28b26" stroke-width="5"/>
+<path d="M520 165 H670 M520 235 H660 M520 303 H675" stroke-width="2.5"/>
+<g transform="translate(220 540)"><path d="M0 0 L0 -110 M0 0 L105 40 M0 0 L-95 50" stroke-width="3.5"/><path d="M-60 -80 A110 110 0 0 1 90 -60" stroke="#f28b26" stroke-width="4"/><path d="M80 -72 L92 -58 L74 -52" stroke="#f28b26" stroke-width="4"/>
+<g fill="#1fb6d9" stroke-width="2"><circle cx="40" cy="-40" r="9"/><circle cx="-30" cy="-60" r="9"/><circle cx="60" cy="10" r="9"/><circle cx="-50" cy="5" r="9"/></g></g>
+<circle cx="560" cy="500" r="48" fill="#fff"/><path d="M500 640 C500 575 620 575 620 640" fill="#fff"/><path d="M535 500 l15 15 l30 -32" stroke="#1fb6d9" stroke-width="6"/>
+</g><g><text x="95" y="140" font-family="JetBrains Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#fbfaf6" text-anchor="start" letter-spacing="1">score(submission)</text><text x="465" y="145" font-family="JetBrains Mono,Consolas,monospace" font-size="13" font-weight="700" fill="#111318" text-anchor="start" letter-spacing="1">PROPERTY TESTS</text><text x="220" y="680" font-family="JetBrains Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#111318" text-anchor="middle" letter-spacing="1">ROTATED COPIES</text><text x="220" y="702" font-family="JetBrains Mono,Consolas,monospace" font-size="13" font-weight="700" fill="#f28b26" text-anchor="middle" letter-spacing="1">62 / 122 → 0 PENALISED</text><text x="560" y="690" font-family="JetBrains Mono,Consolas,monospace" font-size="13" font-weight="700" fill="#111318" text-anchor="middle" letter-spacing="1">PERSON CONFIRMS</text></g></svg>

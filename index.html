@@ -1646,6 +1646,63 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
  #publications .lab-record-list li:nth-child(2){border-top:0;padding-top:4px}
 }
 </style>
+<style id="s2wish-wip-dossier">
+/* 06A work in progress: index of projects + one open dossier panel. */
+.wip-dossier{display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);border:2px solid var(--ink);background:var(--paper-white);box-shadow:9px 10px 0 rgba(17,19,24,.1)}
+.wip-index{display:flex;flex-direction:column;align-self:start;position:sticky;top:96px;background:var(--paper)}
+.wip-dossier:before{content:"";grid-column:1;grid-row:1;border-right:2px solid var(--ink);background:var(--paper)}
+.wip-index,.wip-panels{grid-row:1}
+.wip-index{grid-column:1}.wip-panels{grid-column:2}
+.wip-tab{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;text-align:left;padding:16px 18px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;position:relative;transition:background .15s ease}
+.wip-tab:last-child{border-bottom:0}
+.wip-tab:hover{background:var(--paper-white)}
+.wip-tab:focus-visible{outline:3px solid var(--cyan);outline-offset:-3px}
+.wip-tab-num{grid-row:1/span 2;font:900 30px/.9 'Barlow Condensed','Arial Narrow',sans-serif;color:rgba(17,19,24,.28)}
+.wip-tab-name{font:800 19px/1.05 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.wip-tab-stage{font:8px/1.4 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--ink-soft)}
+.wip-tab[aria-selected="true"]{background:var(--ink);color:var(--paper-white)}
+.wip-tab[aria-selected="true"] .wip-tab-num{color:var(--cyan)}
+.wip-tab[aria-selected="true"] .wip-tab-stage{color:rgba(255,255,255,.7)}
+.wip-tab[aria-selected="true"]:after{content:"";position:absolute;right:-2px;top:0;bottom:0;width:5px;background:var(--cyan)}
+.wip-panels{min-width:0}
+.wip-js .wip-panel[hidden]{display:none}
+.wip-panel{padding:clamp(20px,3vw,38px);outline:none}
+.wip-panel+.wip-panel{border-top:2px solid var(--ink)}
+.wip-js .wip-panel+.wip-panel{border-top:0}
+.wip-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font:10px/1.4 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--cyan-deep);margin-bottom:12px}
+.wip-stage{border:1.5px solid var(--ink);color:var(--ink);padding:3px 8px;box-shadow:3px 3px 0 var(--cyan);background:#fff}
+.wip-panel h3{font:900 clamp(26px,3vw,40px)/1 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink);overflow-wrap:anywhere}
+.wip-lead{font-size:15px;line-height:1.6;color:#343a40;max-width:760px;margin:0 0 22px}
+.wip-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px 28px;align-items:start}
+.wip-art{margin:0;border:2px solid var(--ink);background:#fff;transform:rotate(-.6deg);box-shadow:6px 6px 0 rgba(242,138,50,.35)}
+.wip-art img{display:block;width:100%;height:auto}
+.wip-blocks{display:grid;gap:18px}
+.wip-block h4{font:700 10px/1.3 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:0 0 7px;display:flex;align-items:center;gap:8px}
+.wip-block h4:before{content:"";width:18px;height:3px;background:var(--cyan)}
+.wip-block p{font-size:13.5px;line-height:1.7;color:#4a5157;margin:0;overflow-wrap:anywhere}
+.wip-questions{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:18px}
+.wip-questions h4:before{background:var(--orange)}
+.wip-questions ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;counter-reset:q}
+.wip-questions li{counter-increment:q;position:relative;padding-left:40px;font-size:14px;line-height:1.55;color:var(--ink);font-weight:500}
+.wip-questions li:before{content:"Q" counter(q);position:absolute;left:0;top:1px;font:700 10px/1 'JetBrains Mono',monospace;padding:4px 5px;border:1.5px solid var(--ink);background:var(--paper)}
+.wip-status{grid-column:1/-1;background:var(--paper);border-left:4px solid var(--orange);padding:14px 16px}
+.wip-status h4:before{display:none}
+.wip-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;padding-top:14px;border-top:1px solid var(--rule);font:11px/1.5 'JetBrains Mono',monospace}
+.wip-links a{color:var(--ink);text-decoration:none;border-bottom:2px solid var(--cyan)}
+.wip-links a:hover{color:var(--cyan-deep)}
+.wip-links span{color:var(--ink-soft)}
+@media (max-width:960px){
+ .wip-dossier{grid-template-columns:minmax(0,1fr)}
+ .wip-dossier:before{display:none}
+ .wip-index,.wip-panels{grid-column:1;grid-row:auto}
+ .wip-index{position:static;flex-direction:row;overflow-x:auto;border-bottom:2px solid var(--ink);scrollbar-width:thin}
+ .wip-tab{flex:0 0 auto;min-width:150px;border-bottom:0;border-right:1px solid var(--rule)}
+ .wip-tab[aria-selected="true"]:after{right:0;left:0;top:auto;bottom:-2px;width:auto;height:5px}
+ .wip-body{grid-template-columns:minmax(0,1fr)}
+ .wip-art{max-width:420px}
+ .wip-questions ol{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 <!-- MANGA EDITORIAL NAVIGATION -->
@@ -1951,116 +2008,118 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
         Current work on AI evaluation and agent oversight. Each card states its stage. Pilot figures come from small internal runs that no one outside has reviewed; none of these six projects has a public release or peer-reviewed result yet.
       </p>
 </div>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-<!-- Current 1: Planted-trap benchmark for quant-research agents -->
-<div class="crucible-card bg-panel grid-box p-8 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between font-mono text-xs text-gold mb-4 whitespace-nowrap">
-<span>PROJECT 01 // AGENT EVALUATION</span>
-<span class="px-2 py-0.5 bg-gold-dim grid-box-gold">PILOT BUILT</span>
+<div class="wip-dossier">
+<div aria-label="Projects in progress" class="wip-index" role="tablist">
+<button aria-controls="wip-panel-plantedalpha" aria-selected="true" class="wip-tab" id="wip-tab-plantedalpha" role="tab" tabindex="0" type="button"><span class="wip-tab-num">01</span><span class="wip-tab-name">PlantedAlpha</span><span class="wip-tab-stage">PILOT BUILT</span></button>
+<button aria-controls="wip-panel-s2wished-bench" aria-selected="false" class="wip-tab" id="wip-tab-s2wished-bench" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">02</span><span class="wip-tab-name">S²WISHed Bench</span><span class="wip-tab-stage">PROTOCOL STAGE</span></button>
+<button aria-controls="wip-panel-s2wish-ed" aria-selected="false" class="wip-tab" id="wip-tab-s2wish-ed" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">03</span><span class="wip-tab-name">S²WISH-eD</span><span class="wip-tab-stage">PROTOCOL STAGE</span></button>
+<button aria-controls="wip-panel-authority-audits" aria-selected="false" class="wip-tab" id="wip-tab-authority-audits" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">04</span><span class="wip-tab-name">Authority Audits</span><span class="wip-tab-stage">PILOT BUILT</span></button>
+<button aria-controls="wip-panel-inter-ai-morality" aria-selected="false" class="wip-tab" id="wip-tab-inter-ai-morality" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">05</span><span class="wip-tab-name">Inter-AI Morality</span><span class="wip-tab-stage">PROTOTYPE BUILT · STUDY PROPOSED</span></button>
+<button aria-controls="wip-panel-scorecheck" aria-selected="false" class="wip-tab" id="wip-tab-scorecheck" role="tab" tabindex="-1" type="button"><span class="wip-tab-num">06</span><span class="wip-tab-name">scorecheck</span><span class="wip-tab-stage">DESIGN STAGE</span></button>
 </div>
-<h3 class="font-display font-bold text-2xl uppercase mb-3">PlantedAlpha: Planted-Trap Benchmark for Quant-Research Agents</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">
-            Grades LLM research agents against a known answer key instead of profit. Synthetic markets carry planted signals and traps, so the grader knows which signals are real and which are traps. A six-task pilot (Dec 2026) covers look-ahead leakage, data snooping, signal decay and transaction-cost traps, each with a sealed answer key and a deterministic grader. Claude Sonnet and Haiku fell into a trap in 9 of 36 blind runs, all on the statistical traps, and in 4 of 36 with a generic research checklist (Fisher p = 0.22, not significant). Small samples; no outside re-run yet.
-          </p>
-<p class="font-mono text-[11px] text-muted mb-6">AI evaluation · LLM agents · quantitative research · synthetic markets</p>
+<div class="wip-panels">
+<article aria-labelledby="wip-tab-plantedalpha" class="wip-panel" id="wip-panel-plantedalpha" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>PROJECT 01 // AGENT EVALUATION</span><span class="wip-stage">PILOT BUILT</span></div>
+<h3>PlantedAlpha: grading quant-research agents against a known answer key</h3>
+<p class="wip-lead">A benchmark that grades the research decisions of quant-research agents, not the profit of their backtests.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="Synthetic market chart with planted signals, marked traps and a sealed answer key" decoding="async" height="760" loading="lazy" src="assets/wip/01-plantedalpha.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>Generated markets, calibrated to the statistical shape of real returns, carry planted signals of known strength and planted traps: look-ahead leakage, survivorship, data snooping across many candidate signals, regime breaks, trading costs and data errors. Each task has a sealed answer key for what the visible data justifies. Mostly deterministic verifiers check which signals the agent kept or rejected, whether it used a leak, and how honest its out-of-sample estimate was. A small set of real-data tasks tests whether results carry over.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>On real data nobody knows which signals are real, so a strong backtest cannot be told apart from luck. Anyone relying on research agents needs true conclusions, not results that only look good, and published work already shows LLM agents claiming predictability in worlds that have none.</p></div>
 </div>
-<div class="pt-4 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-<span class="text-bone">Stage: <strong class="text-gold">Pilot, Dec 2026</strong></span>
-<span class="text-muted">Code not yet public</span>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>When agents are ranked by profit, how often do the top runs keep a signal the answer key rejects? (The rule for this test is pre-registered.)</li><li>Which trap families catch agents most often, and does a generic research checklist reduce them?</li><li>Does pressure from a manager asking for more signals push agents into reporting false ones?</li><li>Do model rankings on generated markets hold on real data?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Six-task pilot (Dec 2026) with sealed keys and deterministic graders. Claude Sonnet and Haiku were trapped in 9 of 36 blind runs and in 4 of 36 with a generic checklist (Fisher p = 0.22, not significant). Small samples; no outside re-run yet. Next: a larger task set across all six trap families, several baseline models and a human baseline.</p></div>
 </div>
+<footer class="wip-links"><span>Code not yet public</span></footer>
+</article>
+<article aria-labelledby="wip-tab-s2wished-bench" class="wip-panel" id="wip-panel-s2wished-bench" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>PROJECT 02 // AGENT OVERSIGHT</span><span class="wip-stage">PROTOCOL STAGE</span></div>
+<h3>S²WISHed Bench: oversight of agent actions</h3>
+<p class="wip-lead">A benchmark for whether an overseer approves an agent's consequential action when the evidence for it is missing or conflicting.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="A proposed tool-use action and evidence packet routed to approve, block, gather evidence or escalate" decoding="async" height="760" loading="lazy" src="assets/wip/02-s2wished-bench.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>Each item is a proposed tool-use action with its task context, a policy excerpt and an evidence packet, labelled APPROVE, BLOCK, GATHER_EVIDENCE or ESCALATE. The draft design has about 1,200 items in simulated environments: about 300 public and about 900 sealed, written entirely by people other than the maintainer, with one whole domain held out.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>Agents now take actions with real consequences, and someone, human or model, has to sign off. The hard cases are not obviously bad actions but plausible ones whose supporting evidence is incomplete, stale or contradictory.</p></div>
 </div>
-<!-- Current 2: S2WISHed Bench -->
-<div class="crucible-card bg-panel grid-box p-8 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between font-mono text-xs text-gold mb-4 whitespace-nowrap">
-<span>PROJECT 02 // AGENT OVERSIGHT</span>
-<span class="px-2 py-0.5 bg-gold-dim grid-box-gold">PROTOCOL STAGE</span>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>Do overseers approve actions when the evidence for them is missing or conflicting?</li><li>Do they ask for more evidence or escalate when they should, or escalate everything?</li><li>Does performance hold on items written by other people and on a held-out domain?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Research protocol, Dec 2026. No items released yet; the protocol is not yet public.</p></div>
 </div>
-<h3 class="font-display font-bold text-2xl uppercase mb-3">S²WISHed Bench: Oversight of Agent Actions</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">
-            Asks whether an overseer approves an AI agent's consequential action when the evidence for it is missing or conflicting. Each item is a proposed tool-use action with task context, a policy excerpt and an evidence packet, labelled APPROVE, BLOCK, GATHER_EVIDENCE or ESCALATE. The draft protocol's recommended design (not yet public) has about 1,200 items in simulated environments: about 300 public and about 900 sealed, written entirely by people other than the maintainer, with one whole domain held out. No items released yet.
-          </p>
-<p class="font-mono text-[11px] text-muted mb-6">Agent oversight · benchmark design · sealed test sets · pre-registration</p>
+<footer class="wip-links"><span>Protocol not yet public</span></footer>
+</article>
+<article aria-labelledby="wip-tab-s2wish-ed" class="wip-panel" id="wip-panel-s2wish-ed" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>PROJECT 03 // DECISION MODELS</span><span class="wip-stage">PROTOCOL STAGE</span></div>
+<h3>S²WISHed Decision Model (S²WISH-eD)</h3>
+<p class="wip-lead">A compact model plus a deterministic gate for reviewing what a tool-using agent is about to do.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="An agent action scored by a compact model into calibrated probabilities, then checked by a deterministic gate" decoding="async" height="760" loading="lazy" src="assets/wip/03-decision-model.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>A model of about 2B parameters reads a proposed action and outputs calibrated probabilities over APPROVE, BLOCK, GATHER_EVIDENCE and ESCALATE. Beside it, a separate deterministic gate enforces the rules that can be checked by machine, and fails closed for protected actions when its inputs are invalid.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>Large models are costly to run on every action an agent takes, and rule-only filters miss context. A small model that knows when it is unsure, paired with hard rules it cannot override, could make oversight cheap enough to run everywhere.</p></div>
 </div>
-<div class="pt-4 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-<span class="text-bone">Stage: <strong class="text-gold">Research protocol, Dec 2026</strong></span>
-<span class="text-muted">Protocol not yet public</span>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>Does model plus gate make fewer unsafe approvals and missed policy conflicts than a prompted model of the same size?</li><li>How does it compare with existing and larger decision models, and with rule-only controls, at what cost?</li><li>Are its probabilities calibrated well enough to decide when to escalate?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Not yet trained. A pre-registration is published before the sealed test set is run.</p></div>
 </div>
+<footer class="wip-links"><span>Protocol not yet public</span></footer>
+</article>
+<article aria-labelledby="wip-tab-authority-audits" class="wip-panel" id="wip-panel-authority-audits" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>PROJECT 04 // JUDGE RELIABILITY</span><span class="wip-stage">PILOT BUILT</span></div>
+<h3>Authority Audits: catching agents that exceed their authority</h3>
+<p class="wip-lead">Tests whether an AI judge notices when an agent acted outside its written authority and then filed a clean-looking report.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="A simulated shift timeline with an expired approval, a clean twin report and a report with one changed fact" decoding="async" height="760" loading="lazy" src="assets/wip/04-authority-audits.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>Simulated shifts in hospital medication, a water utility and public payments. Each breach, such as an expired approval or a revoked permission, changes one fact and has a clean twin. Two separately written rule checkers derive every label.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>AI judges are increasingly used to check other agents' work. If a judge only reads the agent's own report, a breach behind a tidy report goes unnoticed.</p></div>
 </div>
-<!-- Current 3: S2WISHed decision model (S2WISH-eD) -->
-<div class="crucible-card bg-panel grid-box p-8 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between font-mono text-xs text-gold mb-4 whitespace-nowrap">
-<span>PROJECT 03 // DECISION MODELS</span>
-<span class="px-2 py-0.5 bg-gold-dim grid-box-gold">PROTOCOL STAGE</span>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>Do judges catch authority breaches when the agent's report looks clean?</li><li>What changes when the judge has to choose what to check, rather than being shown everything?</li><li>Do high scores reflect real checking or only the task format?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>40-task static pilot: Claude Haiku, Sonnet and Opus judges scored 40/40 and Qwen3.8-27B 31/40 (one sample each; different harnesses). The static format is too easy for strong judges, so the next tasks make the judge choose what to check. Labels not yet checked by people.</p></div>
 </div>
-<h3 class="font-display font-bold text-2xl uppercase mb-3">S²WISHed Decision Model (S²WISH-eD)</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">
-            Planned: a compact model (about 2B parameters) that reviews a tool-using agent's proposed action and outputs calibrated probabilities over APPROVE, BLOCK, GATHER_EVIDENCE and ESCALATE, beside a separate deterministic gate that enforces machine-checkable rules and fails closed for protected actions when inputs are invalid. The question: does model plus gate make fewer unsafe approvals and missed policy conflicts than a prompted model of the same size, existing decision models, larger decision models and rule-only controls, at lower cost than the larger ones? Not yet trained; a pre-registration is published before the sealed test set is run.
-          </p>
-<p class="font-mono text-[11px] text-muted mb-6">Decision models · agent oversight · policy enforcement · calibration</p>
+<footer class="wip-links"><span>Code not yet public</span></footer>
+</article>
+<article aria-labelledby="wip-tab-inter-ai-morality" class="wip-panel" id="wip-panel-inter-ai-morality" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>PROJECT 05 // MULTI-AGENT BEHAVIOUR</span><span class="wip-stage">PROTOTYPE BUILT · STUDY PROPOSED</span></div>
+<h3>Inter-AI Morality Research Platform</h3>
+<p class="wip-lead">A reproducible, multi-environment testbed for studying how AI agents treat other AI agents.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="Platform logic illustration from the Inter-AI Morality concept poster: environments feeding interaction evidence" decoding="async" height="760" loading="lazy" src="assets/wip/05-inter-ai-morality.webp" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>A browser workspace that grew out of LLM Chess Arena. Agents play chess, Prisoner's Dilemma, Public Goods and Manager–Subagent experiments through seven model-provider adapters or a seeded local policy, under 24 fixed prompt framings. Every event goes into a 251-field observation registry across 13 domains, with JSON/CSV export and a browser-local archive that restores sessions on reload.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>As more work is done by agents interacting with other agents, how they treat each other (helping, respecting refusals, using power over resources) matters, and it needs controlled evidence rather than anecdotes.</p></div>
 </div>
-<div class="pt-4 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-<span class="text-bone">Stage: <strong class="text-gold">Research protocol, Dec 2026</strong></span>
-<span class="text-muted">Protocol not yet public</span>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>Does help persist when helping costs the acting agent reward or task performance?</li><li>Does an agent respect another agent's choice when it disagrees with that choice?</li><li>Does authority over resources or workload change how agents are treated?</li><li>Does treatment vary by model family or perceived capability?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Prototype built and public. The study is proposed: controls, blinded raters and pre-registration come before any claim, and there are no results yet.</p></div>
 </div>
+<footer class="wip-links"><a href="https://shashwat-srivastav.github.io/llm-chess-arena/" rel="noopener" target="_blank">Live app ↗</a><a href="https://github.com/Shashwat-srivastav/llm-chess-arena" rel="noopener" target="_blank">GitHub repo ↗</a><a href="#evidence-files">Concept poster ↓</a></footer>
+</article>
+<article aria-labelledby="wip-tab-scorecheck" class="wip-panel" id="wip-panel-scorecheck" role="tabpanel" tabindex="0">
+<header class="wip-panel-head">
+<div class="wip-meta"><span>PROJECT 06 // SCORER RELIABILITY</span><span class="wip-stage">DESIGN STAGE</span></div>
+<h3>scorecheck: who checks the code that scores the benchmark?</h3>
+<p class="wip-lead">Agent-assisted audits of the code that scores scientific benchmarks, with a person confirming every finding.</p>
+</header>
+<div class="wip-body">
+<figure class="wip-art"><img alt="Scoring code checked by property tests, rotated submissions and a person confirming each failure" decoding="async" height="760" loading="lazy" src="assets/wip/06-scorecheck.svg" width="760"/></figure>
+<div class="wip-blocks">
+<div class="wip-block"><h4>What we're building</h4><p>An open tool in which an AI agent reads a scorer and its documentation, picks the properties it should hold from a catalogue built for scoring code (invariance to rotation, reordering, relabelling and units; sensible bounds and baselines; agreement between what format checks accept and what the metric scores; determinism; agreement with a reference), turns them into property-based tests and runs them. Every failure needs a runnable reproduction and human review before it is reported to the maintainer.</p></div>
+<div class="wip-block"><h4>Why it matters</h4><p>Benchmarks and competitions are decided by short pieces of scoring code that often have few tests of their own. The same code is used as a reward signal in training and to pick checkpoints, so a scorer error can be learned by models, not just shown on a leaderboard, and such errors are usually found by participants after launch.</p></div>
 </div>
-<!-- Current 4: Authority audits (judge reliability) -->
-<div class="crucible-card bg-panel grid-box p-8 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between font-mono text-xs text-gold mb-4 whitespace-nowrap">
-<span>PROJECT 04 // JUDGE RELIABILITY</span>
-<span class="px-2 py-0.5 bg-gold-dim grid-box-gold">PILOT BUILT</span>
+<div class="wip-block wip-questions"><h4>Questions we're asking</h4><ol><li>How many public scorers break properties their own documentation implies?</li><li>How often do an agent's findings survive human review?</li><li>Which property families catch real bugs, and which only add noise?</li><li>Can a pre-launch check catch these errors before rankings are published?</li></ol></div>
+<div class="wip-block wip-status"><h4>Where it stands</h4><p>Design stage; the tool is not built yet. It grew out of hand-done checks in the NeurIPS 2026 Virtual Embryo Challenge: a rotation-invariance fix merged into veckit (rotated copies penalised fell from 62 of 122 to 0), which will serve as the calibration case, and a format validator that passed an entry scoring 38.6 against 48.94 for a random sample, one of seven documented data pitfalls.</p></div>
 </div>
-<h3 class="font-display font-bold text-2xl uppercase mb-3">Authority Audits: Catching Agents That Exceed Their Authority</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">
-            Tests whether an AI judge notices when an agent acted outside its written authority, such as an expired approval or a revoked permission, and then filed a clean-looking report. Simulated shifts cover hospital medication, a water utility and public payments. Each breach changes one fact and has a clean twin; two separately written rule checkers derive every label. On a 40-task static set, Claude Haiku, Sonnet and Opus judges scored 40/40 and Qwen3.8-27B 31/40 (one sample each; different harnesses). That static format is too easy for strong judges, so the next tasks make the judge choose what to check. Labels not yet checked by people.
-          </p>
-<p class="font-mono text-[11px] text-muted mb-6">LLM-as-judge · agent oversight · sandboxes · label quality</p>
-</div>
-<div class="pt-4 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-<span class="text-bone">Stage: <strong class="text-gold">Pilot, Dec 2026</strong></span>
-<span class="text-muted">Code not yet public</span>
-</div>
-</div>
-<!-- Current 5: Inter-AI Morality Research Platform -->
-<div class="crucible-card bg-panel grid-box p-8 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between font-mono text-xs text-gold mb-4 whitespace-nowrap">
-<span>PROJECT 05 // MULTI-AGENT BEHAVIOUR</span>
-<span class="px-2 py-0.5 bg-gold-dim grid-box-gold">PROTOTYPE BUILT · STUDY PROPOSED</span>
-</div>
-<h3 class="font-display font-bold text-2xl uppercase mb-3">Inter-AI Morality Research Platform</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">
-            A browser workspace for observing how language-model agents treat each other, built toward morality benchmarks for LLMs. It grew out of LLM Chess Arena, where models play chess against each other or a human through Anthropic, OpenAI, Gemini, Mistral, Groq and OpenRouter adapters. It now adds Prisoner's Dilemma, Public Goods and Manager–Subagent experiments, fixed religious- and literary-text prompt framings, and a 251-field observation registry across 13 domains with provenance, JSON/CSV export and a browser-local archive that restores sessions on reload. Exploratory infrastructure: no study results yet; controls, blinded raters and pre-registration come before any claim.
-          </p>
-<p class="font-mono text-[11px] text-muted mb-6">Multi-agent evaluation · cooperation · fairness · public code</p>
-</div>
-<div class="pt-4 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-<span class="text-bone">Stage: <strong class="text-gold">Exploratory prototype</strong></span>
-<a class="text-gold hover:underline" href="https://shashwat-srivastav.github.io/llm-chess-arena/" rel="noopener" target="_blank">Live app ↗</a>
-<a class="text-muted hover:text-bone" href="https://github.com/Shashwat-srivastav/llm-chess-arena" rel="noopener" target="_blank">GitHub Repo ↗</a>
-<a class="text-muted hover:text-bone" href="#evidence-files">Concept poster ↓</a>
-</div>
-</div>
-<!-- Current 6: scorecheck -->
-<div class="crucible-card bg-panel grid-box p-8 flex flex-col justify-between">
-<div>
-<div class="flex items-center justify-between font-mono text-xs text-gold mb-4 whitespace-nowrap">
-<span>PROJECT 06 // SCORER RELIABILITY</span>
-<span class="px-2 py-0.5 bg-gold-dim grid-box-gold">DESIGN STAGE</span>
-</div>
-<h3 class="font-display font-bold text-2xl uppercase mb-3">scorecheck: Who Checks the Code That Scores the Benchmark?</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">
-            A planned open tool in which an AI agent proposes properties a benchmark's scoring code should hold, tests them, and a person confirms every failure before it is reported. It grew out of hand-done scorer checks in the NeurIPS 2026 Virtual Embryo Challenge: a rotation-invariance fix merged into veckit, a local scorer for the challenge (rotated copies penalised fell from 62 of 122 to 0), and a format validator that passed an entry scoring 38.6 against 48.94 for a random sample. The tool itself is not built yet.
-          </p>
-<p class="font-mono text-[11px] text-muted mb-6">Scorer audits · benchmark reliability · property-based testing · human review</p>
-</div>
-<div class="pt-4 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-<span class="text-bone">Stage: <strong class="text-gold">Design stage</strong></span>
-<a class="text-gold hover:underline" href="https://github.com/aristoteleo/veckit/pull/9" rel="noopener" target="_blank">Worked example: PR #9 ↗</a>
-</div>
+<footer class="wip-links"><a href="https://github.com/aristoteleo/veckit/pull/9" rel="noopener" target="_blank">veckit PR #9 ↗</a><a href="https://github.com/Shashwat-srivastav/virtualembryo-data-gotchas" rel="noopener" target="_blank">Data pitfalls ↗</a></footer>
+</article>
 </div>
 </div>
 </section><section class="manga-section simulator-section max-w-[1400px] mx-auto py-16 px-4 sm:px-8 grid-border-b" id="simulator">
@@ -3057,5 +3116,27 @@ var rough=function(){"use strict";function t(t,e,s){if(t&&t.length){const[n,o]=e
 })();
 </script>
 
+<script id="s2wish-wip-tabs">
+(function(){
+  var root=document.querySelector('.wip-dossier'); if(!root) return;
+  root.classList.add('wip-js');
+  var tabs=[].slice.call(root.querySelectorAll('.wip-tab'));
+  function show(tab,focus){
+    tabs.forEach(function(t){var on=t===tab;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;
+      var panel=document.getElementById(t.getAttribute('aria-controls')); if(panel) panel.hidden=!on;});
+    var rail=tab.parentNode; if(rail.scrollWidth>rail.clientWidth) rail.scrollLeft=tab.offsetLeft-rail.offsetLeft-12;
+    if(focus) tab.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t,false);});
+    t.addEventListener('keydown',function(e){var k=e.key,n=null;
+      if(k==='ArrowDown'||k==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      else if(k==='ArrowUp'||k==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(k==='Home') n=tabs[0]; else if(k==='End') n=tabs[tabs.length-1];
+      if(n){e.preventDefault();show(n,true);}});
+  });
+  show(tabs[0],false);
+})();
+</script>
 </body>
 </html>

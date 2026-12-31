@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" width="760" height="760"><defs>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#111318" opacity=".28"/></pattern>
+<pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#111318" stroke-width="1.4" opacity=".55"/></pattern>
+<pattern id="hatchC" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#1fb6d9" stroke-width="2"/></pattern>
+<pattern id="hatchO" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#f28b26" stroke-width="2"/></pattern>
+</defs>
+<rect width="760" height="760" fill="#fbfaf6"/>
+<rect x="40" y="40" width="260" height="160" fill="url(#dots)"/><rect x="470" y="560" width="250" height="160" fill="url(#dots)"/>
+<path d="M-20 700 L180 500 M-20 740 L220 500" stroke="#1fb6d9" stroke-width="4" opacity=".55"/>
+<path d="M600 -20 L780 160" stroke="#f28b26" stroke-width="4" opacity=".55"/>
+<g fill="none" stroke="#111318" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<rect x="90" y="150" width="520" height="380" fill="#fff"/><rect x="100" y="160" width="520" height="380" stroke-width="2" opacity=".35"/>
+<path d="M90 470 H610 M90 150 V530" stroke-width="2"/>
+<path d="M110 430 L160 400 L200 415 L250 350 L290 370 L330 300 L370 320 L410 250 L450 275 L500 210 L545 230 L590 180" stroke-width="4"/>
+<path d="M110 430 L160 400 L200 415 L250 350 L290 370 L330 300 L370 320 L410 250 L450 275 L500 210 L545 230 L590 180 L590 470 L110 470Z" fill="url(#hatchC)" stroke="none" opacity=".5"/>
+<g stroke="#f28b26" stroke-width="5"><path d="M240 330 l20 20 M260 330 l-20 20"/><path d="M490 190 l20 20 M510 190 l-20 20"/></g>
+<line x1="250" y1="350" x2="250" y2="120" stroke="#f28b26" stroke-dasharray="6 7"/><line x1="500" y1="210" x2="500" y2="120" stroke="#f28b26" stroke-dasharray="6 7"/>
+<path d="M410 250 V160 h82 l-12 14 l12 14 h-82" fill="#1fb6d9" stroke-width="2.5"/>
+<rect x="190" y="92" width="120" height="30" fill="#fff" stroke="#f28b26"/><rect x="440" y="92" width="120" height="30" fill="#fff" stroke="#f28b26"/>
+<rect x="390" y="560" width="170" height="110" fill="#fff"/><path d="M390 560 L475 620 L560 560" /><circle cx="475" cy="640" r="16" fill="#f28b26" stroke-width="2.5"/>
+<circle cx="620" cy="420" r="62" fill="#fff" fill-opacity=".6" stroke-width="5"/><path d="M664 464 L715 515" stroke-width="12"/>
+<path d="M590 420 l20 18 l34 -40" stroke="#1fb6d9" stroke-width="6"/>
+</g><g><text x="250" y="113" font-family="JetBrains Mono,Consolas,monospace" font-size="15" font-weight="700" fill="#f28b26" text-anchor="middle" letter-spacing="1">TRAP</text><text x="500" y="113" font-family="JetBrains Mono,Consolas,monospace" font-size="15" font-weight="700" fill="#f28b26" text-anchor="middle" letter-spacing="1">TRAP</text><text x="416" y="179" font-family="JetBrains Mono,Consolas,monospace" font-size="13" font-weight="700" fill="#111318" text-anchor="start" letter-spacing="1">SIGNAL</text><text x="475" y="700" font-family="JetBrains Mono,Consolas,monospace" font-size="14" font-weight="700" fill="#111318" text-anchor="middle" letter-spacing="1">SEALED KEY</text><text x="90" y="600" font-family="JetBrains Mono,Consolas,monospace" font-size="15" font-weight="600" fill="#111318" text-anchor="start" letter-spacing="1">PLANTED SIGNALS</text><text x="90" y="624" font-family="JetBrains Mono,Consolas,monospace" font-size="15" font-weight="600" fill="#111318" text-anchor="start" letter-spacing="1">+ KNOWN TRAPS</text><text x="90" y="690" font-family="JetBrains Mono,Consolas,monospace" font-size="13" font-weight="500" fill="#111318" text-anchor="start" letter-spacing="1">9 / 36 BLIND RUNS FELL</text></g></svg>
