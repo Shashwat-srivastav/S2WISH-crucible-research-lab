@@ -1014,7 +1014,7 @@ body::before{opacity:.075!important;mix-blend-mode:multiply}
 #vault{background:#fff!important}
 .vault-item.is-active{border:2px solid var(--ink)!important;box-shadow:10px 11px 0 rgba(9,11,16,.13)!important;background:#fff!important}
 .vault-visual{background:#fff!important;background-image:none!important;border-right:2px solid var(--ink)!important}
-.vault-visual img{filter:contrast(1.1) saturate(.84)!important}
+.vault-visual img{filter:none!important}
 .vault-visual:before{content:"";position:absolute;z-index:2;left:-20px;top:50%;width:130%;height:3px;background:var(--cyan);transform:rotate(-24deg);box-shadow:0 12px 0 rgba(242,139,38,.72);mix-blend-mode:multiply;pointer-events:none}
 .vault-visual-index,.vault-visual-caption{border:1px solid var(--ink)!important;background:rgba(255,255,255,.93)!important;color:var(--ink)!important}
 .vault-btn{border-radius:0!important;border:1px solid var(--ink)!important}
@@ -2809,7 +2809,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
     }
 
     function addVaultVisuals() {
-      const embeddedVaultImages = {'01-paiec.webp':'assets/vault/01-paiec.webp','02-abides-native.webp':'assets/vault/02-abides-native.webp','03-avenir-hku.webp':'assets/vault/03-avenir-hku.webp','04-itu-water-quality.webp':'assets/vault/04-itu-water-quality.webp','05-icip-sar-rfi.webp':'assets/vault/05-icip-sar-rfi.webp','06-worldquant-alpha.webp':'assets/vault/06-worldquant-alpha.webp','07-veckit-geometry.webp':'assets/vault/07-veckit-geometry.webp','08-cyberforge.webp':'assets/vault/08-cyberforge.webp','09-realpde-piv.webp':'assets/vault/09-realpde-piv.webp','10-falling-walls.webp':'assets/vault/10-falling-walls.webp','11-neuroimaging.webp':'assets/vault/11-neuroimaging.webp','12-land-it-agents.webp':'assets/vault/12-land-it-agents.webp'};
+      const embeddedVaultImages = {'01-paiec.webp':'assets/vault/01-paiec.webp?v=2','02-abides-native.webp':'assets/vault/02-abides-native.webp?v=2','03-avenir-hku.webp':'assets/vault/03-avenir-hku.webp?v=2','04-itu-water-quality.webp':'assets/vault/04-itu-water-quality.webp?v=2','05-icip-sar-rfi.webp':'assets/vault/05-icip-sar-rfi.webp?v=2','06-worldquant-alpha.webp':'assets/vault/06-worldquant-alpha.webp?v=2','07-veckit-geometry.webp':'assets/vault/07-veckit-geometry.webp?v=2','08-cyberforge.webp':'assets/vault/08-cyberforge.webp?v=2','09-realpde-piv.webp':'assets/vault/09-realpde-piv.webp?v=2','10-falling-walls.webp':'assets/vault/10-falling-walls.webp?v=2','11-neuroimaging.webp':'assets/vault/11-neuroimaging.webp?v=2','12-land-it-agents.webp':'assets/vault/12-land-it-agents.webp?v=2'};
 
       const visuals = [
         { file:'01-paiec.webp', alt:'Bayesian benchmark evaluation graph and connected model-performance network', caption:'AI EVALUATION / BAYESIAN INFERENCE' },
