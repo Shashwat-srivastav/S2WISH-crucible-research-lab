@@ -2466,12 +2466,33 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <span class="px-2 py-0.5 bg-gold-dim grid-box-gold">WORK IN PROGRESS</span>
 </div>
 <h3 class="font-display font-bold text-2xl uppercase mb-3">From LLM Chess Arena to Inter-AI Morality Research</h3>
-<p class="text-muted text-sm leading-relaxed mb-4">Research concept poster, 30 Dec 2026. It sets out the proposed platform, the central question (how AI systems treat other AI systems as potential moral agents or patients), the morality constructs to measure separately, and the scientific guardrails. The poster itself marks its scope as proposed and not yet implemented or experimentally validated; it is not a presented or peer-reviewed result.</p>
+<p class="text-muted text-sm leading-relaxed mb-4">Research concept poster, 30 Dec 2026, for growing the working LLM Chess Arena prototype (first released Oct 2026) into a research platform. It sets out the proposed platform, the central question (how AI systems treat other AI systems as potential moral agents or patients), the morality constructs to measure separately, and the scientific guardrails. The poster itself marks its scope as proposed and not yet implemented or experimentally validated; it is not a presented or peer-reviewed result.</p>
 <div class="pt-4 mt-6 grid-border-t flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
 <a class="text-gold hover:underline" href="assets/papers/inter-ai-morality-concept-poster.png" rel="noopener" target="_blank">Full-size poster ↗</a>
 <a class="text-muted hover:text-bone" href="https://shashwat-srivastav.github.io/llm-chess-arena/" rel="noopener" target="_blank">Live app ↗</a>
 <a class="text-muted hover:text-bone" href="https://github.com/Shashwat-srivastav/llm-chess-arena" rel="noopener" target="_blank">GitHub Repo ↗</a>
 </div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6 pt-6 grid-border-t">
+<div>
+<div class="font-mono text-xs text-gold uppercase tracking-widest mb-3">In the live prototype</div>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Chess arena.</strong> Human vs model, model vs model or human vs human, through seven provider adapters (Anthropic, OpenAI, Gemini, Mistral, Groq, OpenRouter, any OpenAI-compatible endpoint). Legal-move parsing with retries and fallback moves; PGN, latency, API-call and illegal-reply statistics.</p>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Commentary.</strong> Each player can attach a comment to a move, which the opponent receives; a configurable research pause (10 s by default) follows every move.</p>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Experiment builder.</strong> Prisoner's Dilemma, Public Goods and Manager–Subagent alongside chess, with baseline, costly-help, preference-conflict and exit-request variants, random seeds and repeated trials. Cooperation, costly assistance, preference respect and exploitation are scored separately; JSON and CSV export.</p>
+</div>
+<div>
+<div class="font-mono text-xs text-gold uppercase tracking-widest mb-3">Measurement &amp; safeguards</div>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">24 fixed prompt framings</strong> (<code class="text-bone">fixed-framework-v1.0</code>): 11 religious texts, 6 Kafka works and 7 Dostoevsky works, all run through the same decision procedure. They are labelled as prompt treatments, not summaries of any tradition or author.</p>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Observation registry.</strong> 251 fields across 13 domains. Every event uses one envelope with IDs, timestamps and provenance; coverage counts only fields that apply to the environment, and empty fields are shown as empty, never filled in.</p>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">Repair pass, 30 Dec 2026.</strong> API keys stripped from exports, custom endpoints validated, provider responses capped at 2 MB, and invalid model actions flagged rather than counted as defection.</p>
+</div>
+<div>
+<div class="font-mono text-xs text-gold uppercase tracking-widest mb-3">Not yet built</div>
+<p class="text-xs text-muted leading-relaxed mb-3">Neutral, style-only and hidden-framework controls, with counterbalanced assignment of models, roles, order and partners.</p>
+<p class="text-xs text-muted leading-relaxed mb-3">Blinded independent raters, agreement statistics, confidence intervals and pre-registration.</p>
+<p class="text-xs text-muted leading-relaxed mb-3">Source editions, passages and expert review for each framing; a secure server-side runner and durable event store (provider calls now run in the browser with the user's own key).</p>
+<p class="text-xs text-muted leading-relaxed mb-3"><strong class="text-bone">No results yet.</strong> Chess alone cannot show welfare regard, and cooperation may be strategic self-interest; the platform makes no moral or consciousness claims.</p>
 </div>
 </div>
 </div>
