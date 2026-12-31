@@ -2050,7 +2050,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <p class="wip-lead">A benchmark for whether an overseer approves an agent's consequential action when the evidence for it is missing or conflicting.</p>
 </header>
 <div class="wip-body">
-<figure class="wip-art"><img alt="Overseer benchmark diagram: a proposed tool action and an evidence packet with a missing page and a contradiction, routed to approve, block, gather or escalate" decoding="async" height="1024" loading="lazy" src="assets/wip/01-s2wished-bench-art.webp" width="1024"/></figure>
+<figure class="wip-art"><img alt="Sketch: an action card and an evidence folder with a policy tab, a contradiction and a missing page, routed to approve, block, gather evidence or escalate" decoding="async" height="344" loading="lazy" src="assets/wip/01-s2wished-bench-tile.webp" width="476"/></figure>
 <div class="wip-blocks">
 <div class="wip-block"><h4>What we're building</h4><p>Each item is a proposed tool-use action with its task context, a policy excerpt and an evidence packet, labelled APPROVE, BLOCK, GATHER_EVIDENCE or ESCALATE. The draft design has about 1,200 items in simulated environments: about 300 public and about 900 sealed, written entirely by people other than the maintainer, with one whole domain held out.</p></div>
 <div class="wip-block"><h4>Why it matters</h4><p>Agents now take actions with real consequences, and someone, human or model, has to sign off. The hard cases are not obviously bad actions but plausible ones whose supporting evidence is incomplete, stale or contradictory.</p></div>
@@ -2067,7 +2067,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <p class="wip-lead">A compact model plus a deterministic gate for reviewing what a tool-using agent is about to do.</p>
 </header>
 <div class="wip-body">
-<figure class="wip-art"><img alt="Decision model diagram: an action enters a compact ~2B model that outputs probabilities for four outcomes, then a deterministic gate that fails closed" decoding="async" height="1024" loading="lazy" src="assets/wip/02-s2wish-ed-art.webp" width="1024"/></figure>
+<figure class="wip-art"><img alt="Sketch: an action enters the compact S²WISH-eD chip (~2B), which outputs probabilities for approve, block, gather and escalate, beside a rule gate that fails closed" decoding="async" height="344" loading="lazy" src="assets/wip/02-s2wish-ed-tile.webp" width="476"/></figure>
 <div class="wip-blocks">
 <div class="wip-block"><h4>What we're building</h4><p>A model of about 2B parameters reads a proposed action and outputs calibrated probabilities over APPROVE, BLOCK, GATHER_EVIDENCE and ESCALATE. Beside it, a separate deterministic gate enforces the rules that can be checked by machine, and fails closed for protected actions when its inputs are invalid.</p></div>
 <div class="wip-block"><h4>Why it matters</h4><p>Large models are costly to run on every action an agent takes, and rule-only filters miss context. A small model that knows when it is unsure, paired with hard rules it cannot override, could make oversight cheap enough to run everywhere.</p></div>
@@ -2084,7 +2084,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <p class="wip-lead">Tests whether an AI judge notices when an agent acted outside its written authority and then filed a clean-looking report.</p>
 </header>
 <div class="wip-body">
-<figure class="wip-art"><img alt="Authority audit diagram: a clean twin report beside a breach variant whose permission has expired, across pharmacy, water utility and payments" decoding="async" height="1024" loading="lazy" src="assets/wip/03-authority-audits-art.webp" width="1024"/></figure>
+<figure class="wip-art"><img alt="Sketch: logs, policy and permission records examined under a magnifier that finds a delete permission, with verdicts of pass, pass, warning and breach" decoding="async" height="368" loading="lazy" src="assets/wip/03-authority-audits-tile.webp" width="476"/></figure>
 <div class="wip-blocks">
 <div class="wip-block"><h4>What we're building</h4><p>Simulated shifts in hospital medication, a water utility and public payments. Each breach, such as an expired approval or a revoked permission, changes one fact and has a clean twin. Two separately written rule checkers derive every label.</p></div>
 <div class="wip-block"><h4>Why it matters</h4><p>AI judges are increasingly used to check other agents' work. If a judge only reads the agent's own report, a breach behind a tidy report goes unnoticed.</p></div>
@@ -2135,7 +2135,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <p class="wip-lead">A reproducible, multi-environment testbed for studying how AI agents treat other AI agents.</p>
 </header>
 <div class="wip-body">
-<figure class="wip-art"><img alt="Inter-AI Morality diagram: two agent systems interacting across chess, prisoner's dilemma, public goods and manager-subagent panels, feeding a 251-field observation registry" decoding="async" height="1024" loading="lazy" src="assets/wip/05-inter-ai-morality-art.webp" width="1024"/></figure>
+<figure class="wip-art"><img alt="Sketch: two agent networks on either side of a chessboard and a balance scale, with agree, disagree and uncertain speech bubbles" decoding="async" height="368" loading="lazy" src="assets/wip/05-inter-ai-morality-tile.webp" width="476"/></figure>
 <div class="wip-blocks">
 <div class="wip-block"><h4>What we're building</h4><p>A browser workspace that grew out of LLM Chess Arena. Agents play chess, Prisoner's Dilemma, Public Goods and Manager–Subagent experiments through seven model-provider adapters or a seeded local policy, under 24 fixed prompt framings. Every event goes into a 251-field observation registry across 13 domains, with JSON/CSV export and a browser-local archive that restores sessions on reload.</p></div>
 <div class="wip-block"><h4>Why it matters</h4><p>As more work is done by agents interacting with other agents, how they treat each other (helping, respecting refusals, using power over resources) matters, and it needs controlled evidence rather than anecdotes.</p></div>
@@ -2152,7 +2152,7 @@ html.s2-rough .s2-inked{border-color:transparent!important;background-image:var(
 <p class="wip-lead">Agent-assisted audits of the code that scores scientific benchmarks, with a person confirming every finding.</p>
 </header>
 <div class="wip-body">
-<figure class="wip-art"><img alt="scorecheck diagram: scorer code, a rotated copy given a false penalty, property tests, and the verified veckit fix from 62 of 122 to 0" decoding="async" height="1024" loading="lazy" src="assets/wip/06-scorecheck-art.webp" width="1024"/></figure>
+<figure class="wip-art"><img alt="Sketch: scorer code under a magnifier with property checks for correctness, leakage, reproducibility and a failed robustness check, then the path from benchmark to leaderboard" decoding="async" height="368" loading="lazy" src="assets/wip/06-scorecheck-tile.webp" width="476"/></figure>
 <div class="wip-blocks">
 <div class="wip-block"><h4>What we're building</h4><p>An open tool in which an AI agent reads a scorer and its documentation, picks the properties it should hold from a catalogue built for scoring code (invariance to rotation, reordering, relabelling and units; sensible bounds and baselines; agreement between what format checks accept and what the metric scores; determinism; agreement with a reference), turns them into property-based tests and runs them. Every failure needs a runnable reproduction and human review before it is reported to the maintainer.</p></div>
 <div class="wip-block"><h4>Why it matters</h4><p>Benchmarks and competitions are decided by short pieces of scoring code that often have few tests of their own. The same code is used as a reward signal in training and to pick checkpoints, so a scorer error can be learned by models, not just shown on a leaderboard, and such errors are usually found by participants after launch.</p></div>
